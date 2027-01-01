@@ -40,7 +40,7 @@ dump_executable.txt: executable.elf
 	arm-none-eabi-objdump -h $^ > $@
 
 startQEMU: executable.elf
-	qemu-system-arm -machine lm3s6965evb -nographic -s -S -kernel $^
+	qemu-system-arm -machine $(BOARD) -nographic -s -S -kernel $^
 
 connectGDB: executable.elf
 	gdb-multiarch executable.elf -ex "target remote localhost:1234" -ex "break reset_handler" -ex "continue" -q

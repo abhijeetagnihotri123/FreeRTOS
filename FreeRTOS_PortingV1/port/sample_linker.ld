@@ -42,11 +42,12 @@ SECTIONS
     /* Initialized data (copied from Flash to RAM at startup) */
     .data :
     {
-        _sdata = .;
+        _sdata_lma = LOADADDR(.data);
+        _sdata_vma = .;
         *(.data)
         *(.data.*)
         . = ALIGN(4);
-        _edata = .;
+        _edata_vma = .;
     } > RAM AT>FLASH
 
     /* Uninitialized data (zeroed at startup) */

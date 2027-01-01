@@ -36,7 +36,9 @@ int startup_function() {
     BaseType_t result1 = xTaskCreate(vTask1 , "T1", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
     BaseType_t result2 = xTaskCreate(vTask2 , "T2", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
 
-    vTaskStartScheduler();
+    
+    portENABLE_INTERRUPTS();
+    xPortStartScheduler();
 
     return 0;
 }

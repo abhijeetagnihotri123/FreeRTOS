@@ -7,10 +7,15 @@ Mostly the entry point is set to the reset_handler function because it is respon
 */
 
 extern int startup_function(void); // Forward declaration of main function
+extern void xPortSysTickHandler(void);
+extern void xPortPendSVHandler(void);
+extern void vPortSVCHandler(void);
+
 
 extern uint32_t _etext; // End of text section (in flash)
-extern uint32_t _sdata;
-extern uint32_t _edata;
+extern uint32_t _sdata_vma;
+extern uint32_t _edata_vma;
+extern uint32_t _sdata_lma;
 extern uint32_t _sbss;
 extern uint32_t _ebss;
 extern uint32_t __stack_start__;
@@ -35,22 +40,22 @@ void PendSV_Handler(void) __attribute__((section(".random")));
 void SysTick_Handler(void) __attribute__((section(".random")));
 
 uint32_t vector_table[] __attribute__((section(".isr_vector"))) = {
-    (uint32_t)&__stack_start__, // Initial Stack Pointer
-    (uint32_t)reset_handler, // Reset Handler
-    (uint32_t)NMI_Handler, // NMI Handler
-    (uint32_t)HardFault_Handler, // Hard Fault Handler
-    (uint32_t)MemManage_Handler, // Memory Management Fault Handler
-    (uint32_t)BusFault_Handler, // Bus Fault Handler
-    (uint32_t)UsageFault_Handler, // Usage Fault Handler
-    0, // Reserved
-    0, // Reserved
-    0, // Reserved
-    0, // Reserved
-    (uint32_t)SVC_Handler, // SVCall Handler
-    (uint32_t)DebugMon_Handler, // Debug Monitor Handler
-    0, // Reserved
-    (uint32_t)PendSV_Handler, // PendSV Handler
-    (uint32_t)SysTick_Handler, // SysTick Handler
+    [0] = (uint32_t)&__stack_start__, // Initial Stack Pointer
+    [1] = (uint32_t)reset_handler, // Reset Handler
+    [2] = (uint32_t)NMI_Handler, // NMI Handler
+    [3] = (uint32_t)HardFault_Handler, // Hard Fault Handler
+    [4] = (uint32_t)MemManage_Handler, // Memory Management Fault Handler
+    [5] = (uint32_t)BusFault_Handler, // Bus Fault Handler
+    [6] = (uint32_t)UsageFault_Handler, // Usage Fault Handler
+    [7] = 0, // Reserved
+    [8] = 0, // Reserved
+    [9] = 0, // Reserved
+    [10] = 0, // Reserved
+    [11] = (uint32_t)vPortSVCHandler, // SVCall Handler
+    [12] = (uint32_t)DebugMon_Handler, // Debug Monitor Handler
+    [13] = 0, // Reserved
+    [14] = (uint32_t)xPortPendSVHandler, // PendSV Handler
+    [15] = (uint32_t)xPortSysTickHandler, // SysTick Handler
 };
 
 void default_handler(void){
@@ -110,16 +115,16 @@ void reset_handler(void){
     // Implement the code to copy data from flash to SRAM here
     // call main function and boot the application
 
-    uint8_t *pSrc = (uint8_t *)&_etext; // Source address in flash
-    uint8_t *pDest_start = (uint8_t *)&_sdata; // Destination start address in SRAM
-    uint8_t *pDest_end = (uint8_t *)&_edata; // Destination end address in SRAM
+    uint8_t *pSrc = (uint8_t *)&_sdata_lma; // Source address in flash
+    uint8_t *pDest_start = (uint8_t *)&_sdata_vma; // Destination start address in SRAM
+    uint8_t *pDest_end = (uint8_t *)&_edata_vma; // Destination end address in SRAM
 
     while(pDest_start < pDest_end){
         *pDest_start++ = *pSrc++;
     }
 
-    pDest_start = (uint8_t*)&_ebss; // Destination start address in SRAM
-    pDest_end = (uint8_t*)&_sbss; // Destination end address
+    pDest_start = (uint8_t*)&_sbss; // Destination start address in SRAM
+    pDest_end = (uint8_t*)&_ebss; // Destination end address
 
     while(pDest_start < pDest_end){
         *pDest_start++ = 0;
