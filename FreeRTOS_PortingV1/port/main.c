@@ -36,9 +36,18 @@ int startup_function() {
     BaseType_t result1 = xTaskCreate(vTask1 , "T1", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
     BaseType_t result2 = xTaskCreate(vTask2 , "T2", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
 
-    
+#if 1
     portENABLE_INTERRUPTS();
     xPortStartScheduler();
 
+#endif
+
+#if 0
+
+    if (result1 == pdPASS && result2 == pdPASS) {
+        vTaskStartScheduler();
+    }
+
+#endif
     return 0;
 }
