@@ -24,15 +24,15 @@ extern uint32_t __stack_start__;
 void default_handler(void) __attribute__((section(".random")));
 
 void reset_handler(void) __attribute__((section(".random")));
-void NMI_Handler(void) __attribute__((weak , alias("default_handler")));
-void HardFault_Handler(void) __attribute__((weak , alias("default_handler")));
-void MemManage_Handler(void) __attribute__((weak , alias("default_handler")));
-void BusFault_Handler(void) __attribute__((weak , alias("default_handler")));
-void UsageFault_Handler(void) __attribute__((weak , alias("default_handler")));
-void SVC_Handler(void) __attribute__((weak , alias("default_handler")));
-void DebugMon_Handler(void) __attribute__((weak , alias("default_handler")));
-void PendSV_Handler(void) __attribute__((weak , alias("default_handler")));
-void SysTick_Handler(void) __attribute__((weak , alias("default_handler")));
+void NMI_Handler(void) __attribute__((section(".random")));
+void HardFault_Handler(void) __attribute__((section(".random")));
+void MemManage_Handler(void) __attribute__((section(".random")));
+void BusFault_Handler(void) __attribute__((section(".random")));
+void UsageFault_Handler(void) __attribute__((section(".random")));
+void SVC_Handler(void) __attribute__((section(".random")));
+void DebugMon_Handler(void) __attribute__((section(".random")));
+void PendSV_Handler(void) __attribute__((section(".random")));
+void SysTick_Handler(void) __attribute__((section(".random")));
 
 uint32_t vector_table[] __attribute__((section(".isr_vector"))) = {
     (uint32_t)&__stack_start__, // Initial Stack Pointer
@@ -57,6 +57,52 @@ void default_handler(void){
     //will implement the default handler code here
     while(1);
 }
+
+void NMI_Handler(void){
+    //will implement the default handler code here
+    while(1);
+}
+
+void HardFault_Handler(void){
+    //will implement the default handler code here
+    while(1);
+}
+
+void MemManage_Handler(void){
+    //will implement the default handler code here
+    while(1);
+}
+
+void BusFault_Handler(void){
+    //will implement the default handler code here
+    while(1);
+}
+
+void UsageFault_Handler(void){
+    //will implement the default handler code here
+    while(1);
+}
+
+void SVC_Handler(void){
+    //will implement the default handler code here
+    while(1);
+}
+
+void DebugMon_Handler(void){
+    //will implement the default handler code here
+    while(1);
+}
+
+void PendSV_Handler(void){
+    //will implement the default handler code here
+    while(1);
+}
+
+void SysTick_Handler(void){
+    //will implement the default handler code here
+    while(1);
+}
+
 
 void reset_handler(void){
 

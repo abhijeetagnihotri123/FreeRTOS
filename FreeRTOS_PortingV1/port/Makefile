@@ -2,7 +2,7 @@ CC=arm-none-eabi-gcc
 MACH=cortex-m4
 CFLAGS=-mcpu=$(MACH) -mthumb -g -O0 -Wall
 LDFLAGS=-nostdlib -T sample_linker.ld -Wl,-Map=executable.map
-
+BOARD=netduinoplus2
 
 # $^ represents all the dependencies of the target
 # $@ represents the target name
